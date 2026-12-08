@@ -12,7 +12,7 @@ jobs:
     timeout-minutes: 20
     strategy:
       matrix:
-        os: [ macos-15-intel, macos-26 ]
+        os: [ macos-26 ]
         include:
           - os: ubuntu-latest
             container: ghcr.io/homebrew/brew:main
@@ -80,3 +80,40 @@ jobs:
         with:
           name: bottles_${{ matrix.os }}
           path: '*.bottle.*'
+
+  intel:
+    name: Intel macOS formula
+    runs-on: macos-15-intel
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: '1'
+    steps:
+      - name: Set up Homebrew
+        uses: Homebrew/actions/setup-homebrew@b5774e604ae5b43db5b6eb59a831cb604f1ce660
+        with:
+          token: ${{ github.token }}
+
+      # Full tap syntax still runs in test-bot. On Intel, limiting brew style to
+      # formulae avoids building linters for workflow files from source.
+      - name: Check formula style
+        run: |
+          set -eu
+          test "$(uname -m)" = x86_64
+          tap="$(brew --repository mindburn-labs/tap)"
+          test "$(git -C "$tap" rev-parse HEAD)" = "$GITHUB_SHA"
+          brew style "$tap"/Formula/*.rb
+
+      - name: Install public Kernel formula
+        run: |
+          set -eu
+          formula=mindburn-labs/tap/helm-ai-kernel
+          brew install --formula --build-from-source "$formula"
+          binary="$(brew --prefix "$formula")/bin/helm-ai-kernel"
+          test "$(lipo -archs "$binary")" = x86_64
+          shasum -a 256 "$binary"
+          "$binary" version
+
+      - name: Run public Kernel formula tests
+        run: brew test --verbose mindburn-labs/tap/helm-ai-kernel
