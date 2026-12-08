@@ -7,41 +7,36 @@ class HelmAiKernel < Formula
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/Mindburn-Labs/helm-ai-kernel/releases/download/v0.12.0/helm-ai-kernel-darwin-arm64"
-      sha256 "13d2bdbfce350650a374278523b4ba865724568827ca5db295f9f001bc984a9d"
+      url "https://github.com/Mindburn-Labs/helm-ai-kernel/releases/download/v0.13.1/helm-ai-kernel-darwin-arm64"
+      sha256 "ee39870ab366d6e16fd63239e07e25f5cb304b244ef86371fcb7a82635228793"
     else
-      url "https://github.com/Mindburn-Labs/helm-ai-kernel/releases/download/v0.12.0/helm-ai-kernel-darwin-amd64"
-      sha256 "f1bf406240c6432db3ac8027a1fe873e4d4aa3fa64b4ecb4203d58141ef9fd18"
+      url "https://github.com/Mindburn-Labs/helm-ai-kernel/releases/download/v0.13.1/helm-ai-kernel-darwin-amd64"
+      sha256 "f778d3bea47d6153fee8e8ab857909ab3ea8aa66c7102000d228454cdbd40196"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/Mindburn-Labs/helm-ai-kernel/releases/download/v0.12.0/helm-ai-kernel-linux-arm64"
-      sha256 "9150e48049ed068fb9490ab7498a143855a531511a4cdf872165512548e8d180"
+      url "https://github.com/Mindburn-Labs/helm-ai-kernel/releases/download/v0.13.1/helm-ai-kernel-linux-arm64"
+      sha256 "db53cca7ff2f7f4cb0b630d244909d45687b4fc016c52c6c4e7541e0f52b8487"
     else
-      url "https://github.com/Mindburn-Labs/helm-ai-kernel/releases/download/v0.12.0/helm-ai-kernel-linux-amd64"
-      sha256 "4ad428ad2f62f1d25364221c6c7e08fa96bf47be5fd0f535484ab3f56a37d1fc"
+      url "https://github.com/Mindburn-Labs/helm-ai-kernel/releases/download/v0.13.1/helm-ai-kernel-linux-amd64"
+      sha256 "e446ec9b150df81c515f405407e4e8bc13e44dade4dcd3a2ee1d75bf33874e48"
     end
-  end
-
-  resource "launchpad-data" do
-    url "https://github.com/Mindburn-Labs/helm-ai-kernel/releases/download/v0.12.0/helm-ai-kernel-launchpad-data.tar"
-    sha256 "de9c22c7eb0f0c69dd2c949caa5ac7ffde4a6df917866292552d721c277e2972"
   end
 
   def install
     binary = Dir["helm-ai-kernel-*"].first || "helm-ai-kernel"
     bin.install binary => "helm-ai-kernel"
-
-    resource("launchpad-data").stage do
-      pkgshare.install "registry"
-      pkgshare.install "policies"
-    end
   end
 
   test do
     assert_match version.to_s, shell_output("#{bin}/helm-ai-kernel version 2>&1")
-    assert_match "openclaw", shell_output("#{bin}/helm-ai-kernel launch matrix --json")
+    # The coding-agent hook denies a destructive shell command and signs a receipt.
+    payload = '{"hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{"command":"rm -rf ~/project"}}'
+    command = "#{bin}/helm-ai-kernel hook pre-tool --client claude-code --data-dir #{testpath}/.helm"
+    output = pipe_output(command, payload, 0)
+    assert_match(/"permissionDecision":"deny"/, output)
+    assert_predicate testpath/".helm/receipts/hooks", :directory?
   end
 end
