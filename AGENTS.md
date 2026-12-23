@@ -12,8 +12,8 @@ work remains and `Closes` only when the whole issue is fulfilled. Preserve exist
 authority boundaries and never bypass failed checks or move published tags.
 <!-- /helm-sdlc-baseline -->
 
-Homebrew tap for the HELM CLIs: `Formula/helm-ai-kernel.rb` (pinned release
-binaries) and `Formula/helm-ai-enterprise.rb` (HEAD-only source build).
+Homebrew tap for the HELM CLI: `Formula/helm-ai-kernel.rb` (pinned release
+binaries).
 
 ## Dev Commands
 * Lint formulae: `brew audit --strict --tap mindburn-labs/tap`
