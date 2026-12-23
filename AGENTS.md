@@ -10,4 +10,5 @@ release binaries. Commit no keys or tokens.
 - A `helm-ai-kernel` bump updates every release URL and checksum together, with
   resources and tests that match the pinned release.
 - There is no bottle publish and no `pr-pull` step: a formula change reaches users
-  as soon as it lands on `main`. Merge only on a green `ci / gate`.
+  as soon as it lands on `main`. Merge only on a green `ci / gate`. Never bypass a
+  check, force-push or delete `main`, or move a published tag.
