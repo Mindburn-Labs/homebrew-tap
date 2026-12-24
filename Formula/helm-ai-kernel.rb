@@ -7,21 +7,21 @@ class HelmAiKernel < Formula
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/Mindburn-Labs/helm-ai-kernel/releases/download/v0.14.0/helm-ai-kernel-darwin-arm64"
-      sha256 "803d608cca0238c2f7a71ae6ab075dabd4196138c28f875bd4485ad33a217368"
+      url "https://github.com/Mindburn-Labs/helm-ai-kernel/releases/download/v0.14.1/helm-ai-kernel-darwin-arm64"
+      sha256 "c60250f779f85125d4c6bffb8b3cd4f42445715b9fed175e0fe3167048c913c2"
     else
-      url "https://github.com/Mindburn-Labs/helm-ai-kernel/releases/download/v0.14.0/helm-ai-kernel-darwin-amd64"
-      sha256 "e509d27c090d7e1bf7ed5daa6a893d84c3cfd3068101d4be9b52340c70f89c4f"
+      url "https://github.com/Mindburn-Labs/helm-ai-kernel/releases/download/v0.14.1/helm-ai-kernel-darwin-amd64"
+      sha256 "89daf1513918a265bbdfe0d6b367b5b37de516f4a9d588bb96f1b6f142dba26d"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/Mindburn-Labs/helm-ai-kernel/releases/download/v0.14.0/helm-ai-kernel-linux-arm64"
-      sha256 "efaf792d7ef69b2011594ad11f41a5e3e8512d622bf2782aaa53b08a4aab951b"
+      url "https://github.com/Mindburn-Labs/helm-ai-kernel/releases/download/v0.14.1/helm-ai-kernel-linux-arm64"
+      sha256 "e01b25c1aa58725f36bc43537420487b1a046b2eced3537044bbde06f8c64fed"
     else
-      url "https://github.com/Mindburn-Labs/helm-ai-kernel/releases/download/v0.14.0/helm-ai-kernel-linux-amd64"
-      sha256 "d0df95153993360740327b82c6a0dab792b63c15413d2ce018c0a6de349c88df"
+      url "https://github.com/Mindburn-Labs/helm-ai-kernel/releases/download/v0.14.1/helm-ai-kernel-linux-amd64"
+      sha256 "a36c58d9985dcd4d8ae67f762fa054f0760aca99ce345ec64bfed5a2aa18eec2"
     end
   end
 
